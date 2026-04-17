@@ -1,14 +1,24 @@
 namespace InstagramClone.Controllers;
 
 public class HomeController(
-    ApplicationDbContext context, 
+    ApplicationDbContext context,
     UserManager<ApplicationUser> userManager) : Controller
 {
     public async Task<IActionResult> Index()
     {
         var currentUserId = userManager.GetUserId(User);
 
+        // for following people 
+        var followingIds = await context.Follows
+            .Where(f => f.FollowerId == currentUserId)
+            .Select(f => f.FollowerId)
+            .ToListAsync();
+        followingIds.Add(currentUserId);
+
+
         var posts = await context.Posts
+            //add filter
+            .Where(p => followingIds.Contains(p.UserId))
             .Include(p => p.User)
             .Include(p => p.Likes)
             .Include(p => p.Comments)

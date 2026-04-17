@@ -6,7 +6,6 @@
 }
 @Html.AntiForgeryToken()
 
-
 <div class="ig-page">
     <div class="ig-feed-col">
         <div class="ig-stories">
@@ -16,7 +15,10 @@
                     <div class="ig-story-ring">
                         @if (!string.IsNullOrEmpty(story.ProfilePictureUrl))
                         {
-                            <img src="@story.ProfilePictureUrl" alt="@story.UserName" class="ig-story-avatar" style="object-fit: cover; border: 2px solid #fff;" />
+                            <img src="@story.ProfilePictureUrl"
+                                 alt="@story.UserName"
+                                 class="ig-story-avatar"
+                                 style="object-fit: cover; border: 2px solid #fff;" />
                         }
                         else
                         {
@@ -28,9 +30,12 @@
             }
         </div>
 
+        @* ✅ Empty state محدّث زي الـ task *@
         @if (!Model.Posts.Any())
         {
-            <div class="ig-empty-state">No posts yet. Create your first post.</div>
+            <div class="ig-empty-state">
+                Follow some people to see posts here!
+            </div>
         }
         else
         {
@@ -42,7 +47,11 @@
                             <div class="ig-post-avatar-wrapper me-2" style="width: 32px; height: 32px;">
                                 @if (!string.IsNullOrEmpty(post.UserProfilePictureUrl))
                                 {
-                                    <img src="@post.UserProfilePictureUrl" class="rounded-circle w-100 h-100 shadow-sm border" style="object-fit: cover;" alt="@post.UserName" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                                    <img src="@post.UserProfilePictureUrl"
+                                         class="rounded-circle w-100 h-100 shadow-sm border"
+                                         style="object-fit: cover;"
+                                         alt="@post.UserName"
+                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
                                     <div class="ig-post-avatar" style="display: none;">@post.UserInitial</div>
                                 }
                                 else
@@ -73,8 +82,8 @@
                     </div>
 
                     <div class="ig-post-actions">
-                        <button type="button" 
-                                class="ig-action-btn ig-like-btn @(post.IsLikedByCurrentUser ? "liked" : "")" 
+                        <button type="button"
+                                class="ig-action-btn ig-like-btn @(post.IsLikedByCurrentUser ? "liked" : "")"
                                 data-post-id="@post.Id"
                                 aria-label="Like">
                             <i class="heart-icon bi @(post.IsLikedByCurrentUser ? "bi-heart-fill" : "bi-heart")"></i>
@@ -95,23 +104,24 @@
                     @if (!string.IsNullOrWhiteSpace(post.Caption))
                     {
                         <div class="ig-post-caption ms-3 me-3 mb-2">
-                             <strong>@post.UserName</strong> @post.Caption
+                            <strong>@post.UserName</strong> @post.Caption
                         </div>
                     }
 
                     <div class="ig-post-comments-list ms-3 me-3 mb-2" id="comments-list-@post.Id">
                         @foreach (var comment in post.Comments)
                         {
-                            @await Html.PartialAsync("_CommentItem", comment, new ViewDataDictionary(ViewData) 
-                            { 
+                            @await Html.PartialAsync("_CommentItem", comment, new ViewDataDictionary(ViewData)
+                            {
                                 { "PostOwnerId", post.UserId },
                                 { "PostId", post.Id }
                             })
-                        }
+                                }
                     </div>
 
                     <div class="ig-post-comment-form border-top">
-                        <div class="ig-emoji-picker px-3 py-1 d-flex gap-3 border-bottom" style="font-size: 1.1rem; background: #fafafa;">
+                        <div class="ig-emoji-picker px-3 py-1 d-flex gap-3 border-bottom"
+                             style="font-size: 1.1rem; background: #fafafa;">
                             <span class="js-emoji" style="cursor: pointer;" data-emoji="❤️">❤️</span>
                             <span class="js-emoji" style="cursor: pointer;" data-emoji="🙌">🙌</span>
                             <span class="js-emoji" style="cursor: pointer;" data-emoji="🔥">🔥</span>
@@ -123,16 +133,18 @@
                         </div>
                         <div class="input-group align-items-center px-3 py-1">
                             <i class="bi bi-emoji-smile me-2" style="font-size: 1.2rem; cursor: pointer;"></i>
-                            <input type="text" 
-                                   class="form-control border-0 shadow-none js-comment-input px-0" 
-                                   placeholder="Add a comment..." 
+                            <input type="text"
+                                   class="form-control border-0 shadow-none js-comment-input px-0"
+                                   placeholder="Add a comment..."
                                    data-post-id="@post.Id"
                                    style="font-size: 0.9rem;">
-                            <button class="btn btn-link text-primary text-decoration-none fw-bold js-post-comment-btn" 
-                                    type="button" 
+                            <button class="btn btn-link text-primary text-decoration-none fw-bold js-post-comment-btn"
+                                    type="button"
                                     data-post-id="@post.Id"
                                     disabled
-                                    style="font-size: 0.9rem;">Post</button>
+                                    style="font-size: 0.9rem;">
+                                Post
+                            </button>
                         </div>
                     </div>
                 </article>
