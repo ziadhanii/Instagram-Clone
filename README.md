@@ -1,4 +1,7 @@
 # Instagram Clone
+**Live:** https://insta-clone.runasp.net/
+
+**Demo login:** `demo@ziadhanii.dev` / `Demo@12345` — sign in and browse the feed, or create your own account.
 
 A full-stack Instagram-inspired social media web application built with ASP.NET Core 10 MVC. It supports posts, reels, stories, likes, comments, follows/follow requests, user blocking, real-time chat, notifications, content reporting, and account verification via Stripe.
 
