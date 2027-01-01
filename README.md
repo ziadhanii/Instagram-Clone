@@ -24,6 +24,14 @@ A full-stack Instagram-inspired social media web application built with ASP.NET 
   - `Repositories/` & `Services/` — Data access and business logic layers
   - `Views/` & `wwwroot/` — Razor views, static assets, CSS, and JS
 
+## Screenshots
+
+The sign-in screens, annotated. Images live in `docs/screenshots`.
+
+| | |
+|:--:|:--:|
+| <img src="docs/screenshots/login-page.png" alt="Log in with your phone, username or email, or continue with Google." width="420"> | <img src="docs/screenshots/sign-up-page.png" alt="Sign up with email, full name, username and password." width="420"> |
+
 ## Getting Started
 
 1. **Prerequisites:**
