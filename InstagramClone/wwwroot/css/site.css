@@ -6,3 +6,8 @@
 @import url("post-details.css");
 @import url("comments.css");
 @import url("chat.css");
+
+.media-unavailable {
+    object-fit: contain;
+    background: #fafafa;
+}
